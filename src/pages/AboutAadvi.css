@@ -1,0 +1,448 @@
+.about-aadvi-container {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Page text */
+.purple-text {
+    color: #82278A !important;
+}
+
+/* Logo */
+.aadvi-logo {
+    border: 3px solid #82278A !important;
+    padding: 3px;
+    box-shadow: 0 4px 15px rgba(130, 39, 138, 0.2);
+    width: 150px !important;
+    height: 150px !important;
+    object-fit: contain;
+}
+
+/* Border style */
+.border-purple {
+    border: 3px solid #82278A !important;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(130, 39, 138, 0.2);
+}
+
+.border-card {
+    border: 2px solid #e9ecef !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.border-caption {
+    border: 1px solid #f0f0f0 !important;
+    background: #fafafa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.title-border {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #82278A, #E83E8C);
+    border-radius: 2px;
+}
+
+/* Card Container */
+.card-container {
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    max-width: 300px;
+    width: 100%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image {
+    transition: all 0.4s ease-in-out;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Captions */
+.card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 300px;
+    width: 100%;
+}
+
+.card-captions {
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.caption-content {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.caption-line {
+    margin-bottom: 0.3rem;
+    word-wrap: break-word;
+}
+
+.caption-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* View Button */
+.view-reel-btn {
+    background: linear-gradient(135deg, #82278A, #E83E8C);
+    color: white;
+    border: none;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-reel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(130, 39, 138, 0.3);
+    color: white;
+}
+
+/* Hover Effects */
+.card-container:hover {
+    transform: translateY(-8px);
+    border-color: #82278A !important;
+    box-shadow: 0 12px 25px rgba(130, 39, 138, 0.3);
+}
+
+.card-container:hover .card-image {
+    filter: brightness(0.7);
+    transform: scale(1.08);
+}
+
+.card-container:hover .card-overlay {
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(130, 39, 138, 0.4) 0%, rgba(130, 39, 138, 0.7) 100%);
+}
+
+.card-container:hover .view-reel-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-container:hover .play-icon {
+    background: rgba(130, 39, 138, 1);
+    transform: scale(1.1);
+}
+
+/* Caption hover effect */
+.card-wrapper:hover .card-captions {
+    border-color: #82278A;
+    background: #f8f9fa;
+}
+
+/* Scrollbar styling for captions */
+.card-captions::-webkit-scrollbar {
+    width: 4px;
+}
+
+.card-captions::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.card-captions::-webkit-scrollbar-thumb {
+    background: #82278A;
+    border-radius: 10px;
+}
+
+.card-captions::-webkit-scrollbar-thumb:hover {
+    background: #6a1f6f;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 1200px) {
+    .card-container {
+        height: 280px;
+        max-width: 280px;
+    }
+    .card-wrapper {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 992px) {
+    .card-container {
+        height: 250px;
+        max-width: 250px;
+    }
+    .card-wrapper {
+        max-width: 250px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem !important;
+    }
+    
+    .fs-5 {
+        font-size: 1.1rem !important;
+    }
+    
+    .aadvi-logo {
+        width: 130px !important;
+        height: 130px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-container {
+        height: 220px;
+        max-width: 220px;
+    }
+    .card-wrapper {
+        max-width: 220px;
+    }
+    
+    .display-4 {
+        font-size: 2rem !important;
+    }
+    
+    .fs-5 {
+        font-size: 1rem !important;
+    }
+    
+    .container.my-5 {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .caption-content {
+        font-size: 0.8rem;
+    }
+    
+    .aadvi-logo {
+        width: 120px !important;
+        height: 120px !important;
+        padding: 6px !important;
+    }
+    
+    .title-section {
+        margin-bottom: 2rem !important;
+    }
+    
+    .description-section {
+        margin-bottom: 2rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-container {
+        height: 200px;
+        max-width: 200px;
+    }
+    .card-wrapper {
+        max-width: 200px;
+    }
+    
+    .display-4 {
+        font-size: 1.8rem !important;
+    }
+    
+    .col-sm-6 {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+    
+    .row.g-4 {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1rem;
+    }
+
+    .card-captions {
+        max-height: 150px;
+        padding: 0.75rem !important;
+    }
+    
+    .aadvi-logo {
+        width: 110px !important;
+        height: 110px !important;
+        padding: 5px !important;
+    }
+    
+    .play-icon,
+    .instagram-icon {
+        transform: scale(0.9);
+        margin: 0.5rem !important;
+    }
+    
+    .play-icon {
+        width: 35px !important;
+        height: 35px !important;
+        font-size: 1.2rem !important;
+    }
+    
+    .instagram-icon {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-container {
+        height: 180px;
+        max-width: 180px;
+    }
+    .card-wrapper {
+        max-width: 180px;
+    }
+    
+    .display-4 {
+        font-size: 1.6rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .fs-5 {
+        font-size: 0.9rem !important;
+        line-height: 1.5;
+    }
+    
+    .aadvi-logo {
+        width: 100px !important;
+        height: 100px !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .title-border {
+        width: 80px;
+        height: 3px;
+    }
+    
+    .card-captions {
+        max-height: 120px;
+        padding: 0.5rem !important;
+    }
+    
+    .caption-content {
+        font-size: 0.75rem;
+        line-height: 1.3;
+    }
+}
+
+@media (max-width: 400px) {
+    .card-container {
+        height: 160px;
+        max-width: 160px;
+    }
+    .card-wrapper {
+        max-width: 160px;
+    }
+    
+    .col-sm-6 {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    
+    .display-4 {
+        font-size: 1.5rem !important;
+    }
+    
+    .aadvi-logo {
+        width: 90px !important;
+        height: 90px !important;
+    }
+    
+    .container.my-5 {
+        margin-top: 1rem !important;
+        margin-bottom: 1rem !important;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Additional border effects */
+@media (min-width: 769px) {
+    .border-card {
+        border-width: 2px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .border-card {
+        border-width: 1.5px !important;
+    }
+}
+
+/* Smooth transitions */
+.card-container,
+.card-image,
+.card-overlay,
+.play-icon,
+.card-captions {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Focus states for accessibility */
+.card-container:focus {
+    outline: 2px solid #82278A;
+    outline-offset: 2px;
+}
+
+/* Loading state animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-wrapper {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Staggered animation for cards */
+.card-wrapper:nth-child(1) { animation-delay: 0.1s; }
+.card-wrapper:nth-child(2) { animation-delay: 0.2s; }
+.card-wrapper:nth-child(3) { animation-delay: 0.3s; }
+.card-wrapper:nth-child(4) { animation-delay: 0.4s; }
+
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+    .card-container {
+        cursor: default;
+    }
+    
+    .card-container:active {
+        transform: scale(0.98);
+    }
+    
+    .card-container:active .card-overlay {
+        opacity: 1;
+    }
+    
+    .card-container:active .view-reel-text {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Improved text readability on mobile */
+@media (max-width: 576px) {
+    .description-section p {
+        text-align: left !important;
+        line-height: 1.6;
+    }
+}

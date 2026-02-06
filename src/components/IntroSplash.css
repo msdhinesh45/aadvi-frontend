@@ -1,0 +1,432 @@
+.intro-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #82287A 0%, #a04599 30%, #d48dcf 70%, #82287A 100%);
+    background-size: 400% 400%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    animation: fadeIn 0.6s ease-in, gradientFlow 15s ease infinite;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.intro-splash.fade-out {
+    animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+}
+
+/* Floating particles */
+.floating-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: floatParticle ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translateY(-100px) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+/* Fashion icons */
+.fashion-icon {
+    position: absolute;
+    font-size: 32px;
+    opacity: 0.3;
+    animation: fashionFloat 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.fashion-icon-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.fashion-icon-2 {
+    top: 70%;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+.fashion-icon-3 {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 3s;
+}
+
+.fashion-icon-4 {
+    top: 30%;
+    right: 10%;
+    animation-delay: 4.5s;
+}
+
+@keyframes fashionFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.2);
+    }
+}
+
+.splash-content {
+    text-align: center;
+    animation: zoomIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.splash-logo {
+    margin-bottom: 32px;
+    animation: logoEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes logoEntrance {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.logo-circle {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f0f7 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 
+        0 20px 60px rgba(130, 40, 122, 0.4),
+        0 0 0 10px rgba(255, 255, 255, 0.1),
+        0 0 0 20px rgba(130, 40, 122, 0.1);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 
+            0 20px 60px rgba(130, 40, 122, 0.4),
+            0 0 0 10px rgba(255, 255, 255, 0.1),
+            0 0 0 20px rgba(130, 40, 122, 0.1);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 
+            0 20px 80px rgba(130, 40, 122, 0.6),
+            0 0 0 15px rgba(255, 255, 255, 0.15),
+            0 0 0 30px rgba(130, 40, 122, 0.2);
+        transform: scale(1.08);
+    }
+}
+
+.logo-sparkle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8) 2%, transparent 10%);
+    animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.logo-image {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    animation: imagePulse 2s ease-in-out infinite;
+}
+
+@keyframes imagePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.text-container {
+    overflow: hidden;
+}
+
+.welcome-text {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: slideDown 1s ease-out 0.3s backwards;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.splash-title {
+    color: white;
+    font-size: 48px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.title-letter {
+    display: inline-block;
+    animation: letterPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) calc(var(--i) * 0.1s) both;
+    transform-origin: bottom center;
+}
+
+@keyframes letterPop {
+    0% {
+        transform: translateY(40px) rotateX(90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+.splash-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease-out 1.2s both;
+    margin-bottom: 30px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading-bar {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: 30px auto;
+    overflow: hidden;
+    animation: fadeIn 1s ease-out 1.5s both;
+}
+
+.loading-progress {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffffff 0%, #ffd6fc 100%);
+    border-radius: 10px;
+    animation: loading 4.8s linear 0.2s forwards;
+    transform-origin: left;
+}
+
+@keyframes loading {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.skip-hint {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    letter-spacing: 1px;
+    animation: fadeIn 1s ease-out 2s both;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .logo-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .fashion-icon {
+        font-size: 24px;
+    }
+    
+    .welcome-text {
+        font-size: 14px;
+        letter-spacing: 3px;
+        margin-bottom: 8px;
+    }
+    
+    .splash-title {
+        font-size: 28px;
+        letter-spacing: 1px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px;
+    }
+    
+    .title-letter {
+        animation-duration: 0.4s;
+    }
+    
+    .splash-subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+    
+    .loading-bar {
+        width: 150px;
+    }
+    
+    .skip-hint {
+        font-size: 10px;
+    }
+    
+    .floating-particle {
+        width: 20px !important;
+        height: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-circle {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .fashion-icon {
+        font-size: 20px;
+    }
+    
+    .welcome-text {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+    
+    .splash-title {
+        font-size: 22px;
+    }
+    
+    .splash-subtitle {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+    
+    .loading-bar {
+        width: 120px;
+    }
+    
+    .skip-hint {
+        font-size: 9px;
+    }
+}
+
+/* mobile */
+@media (prefers-reduced-motion: reduce) {
+    .intro-splash,
+    .logo-circle,
+    .title-letter,
+    .fashion-icon,
+    .floating-particle,
+    .loading-progress {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

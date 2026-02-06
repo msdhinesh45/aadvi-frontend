@@ -1,0 +1,306 @@
+.cardContainerWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  overflow: hidden;
+}
+
+/* Horizontal Scroll Container */
+.cardContainer {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 30px 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+  z-index: 1;
+  justify-content: flex-start;
+}
+
+.cardContainer.centerLayout {
+  justify-content: center;
+}
+
+.cardContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card Styling */
+.card {
+  flex: 0 0 260px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/*  Mirror Frame  styles*/
+.mirrorFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(145deg, #4a2c11, #2d1b0a);
+  padding: 12px;
+  border-radius: 60% 60% 10% 10% / 40% 40% 10% 10%;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  border: 3px solid #634021;
+  cursor: pointer;
+}
+
+.mirrorGlass {
+  width: 100%;
+  height: 100%;
+  background: #fdfdfd;
+  border-radius: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Image Fit */
+.imageSlider {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.imageSlide {
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit:fill;
+  padding: 8px;
+  transition: transform 0.5s ease;
+}
+
+/* Stand / Info Area */
+.standSection {
+  width: 100%;
+  background: linear-gradient(to bottom, #4a2c11, #1a0f05);
+  margin-top: -12px;
+  padding: 18px 12px;
+  border-radius: 0 0 15px 15px;
+  text-align: center;
+  z-index: 2;
+  border-top: 2px solid #634021;
+}
+
+.title {
+  color: #f3e5ab; 
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.price {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 5px 0 15px 0;
+}
+
+/* Buttons */
+.button {
+  background-color: #82287A;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background-color: #a03296;
+}
+
+/* Scroll Buttons */
+.scrollBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(130, 40, 122, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.2s;
+}
+
+.cardContainerWrapper:hover .scrollBtn {
+  opacity: 1;
+}
+
+.leftBtn { left: 5px; }
+.rightBtn { right: 5px; }
+
+/* Counter styling */
+.quantityContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 5px;
+}
+
+.quantityButton {
+  background: none;
+  border: none;
+  color: #f3e5ab;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: flex;
+}
+
+.quantity {
+  color: white;
+  font-weight: bold;
+}
+
+/* Category Badge */
+.antiqueBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 40px;
+  background-color: #8d5d3e;
+  color: white; 
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  
+  /* clipped corners design */
+  clip-path: polygon(15% 0%, 85% 0%, 100% 25%, 100% 75%, 85% 100%, 15% 100%, 0% 75%, 0% 25%);
+  
+  /* Decorative white inner border */
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Decorative holes */
+.antiqueBadge::before,
+.antiqueBadge::after {
+  content: "•";
+  position: absolute;
+  color: white;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.antiqueBadge::before {
+  top: 10px;
+  left: 15px;
+  text-shadow: 190px 0 white, 0 30px white, 190px 30px white;
+}
+
+/* Inner thin line effect */
+.innerBorder {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  clip-path: inherit;
+  pointer-events: none;
+}
+
+/* Wishlist Button Styling */
+.wishlistButton {
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: none;
+  font-size: 1.3rem;
+  z-index: 20000;
+  padding: 0;
+}
+
+.wishlistButton:hover {
+  background: #82287a;
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(130, 40, 122, 0.3);
+}
+
+.wishlistButton:hover svg {
+  color: white !important;
+}
+
+.wishlistIcon { font-size: 1.2em; }
+.outline { color: #82287a; }
+.filled { color: #dc2626; }
+
+/* See all Button */
+.showMoreButton {
+  background: linear-gradient(135deg, #82287a, #6a1f64);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 32px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(130, 40, 122, 0.3);
+}
+
+.showMoreButton:hover {
+  background: linear-gradient(135deg, #9d2f94, #82287a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(130, 40, 122, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cardContainerWrapper { padding: 0 10px; }
+  .card { flex: 0 0 200px; }
+  .scrollBtn { display: none; }
+  .title { font-size: 0.95rem; }
+  .antiqueBadge { font-size: 1rem; padding: 8px 30px; }
+  .wishlistButton { position: absolute; top: -10px; width: 34px; height: 34px; font-size: 1.2rem; }
+}

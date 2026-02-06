@@ -1,0 +1,934 @@
+/* Boutique Style Profile Container */
+.profileContainer {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a0b2e 0%, #2d1b47 25%, #82278A 50%, #4a1e5c 75%, #2a063a 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+.boutiqueBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.luxuryPattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    linear-gradient(45deg, transparent 48%, rgba(255, 215, 0, 0.03) 50%, transparent 52%);
+  background-size: 300% 300%, 200% 200%, 60px 60px;
+  animation: luxuryShift 20s ease-in-out infinite;
+}
+
+@keyframes luxuryShift {
+  0%, 100% { background-position: 0% 0%, 0% 0%, 0 0; }
+  50% { background-position: 100% 100%, 100% 100%, 30px 30px; }
+}
+
+/* Crystal Shapes */
+.crystalShape1, .crystalShape2, .crystalShape3 {
+  position: absolute;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: crystalFloat 8s ease-in-out infinite;
+}
+
+.crystalShape1 {
+  width: 80px;
+  height: 80px;
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.crystalShape2 {
+  width: 60px;
+  height: 60px;
+  top: 70%;
+  right: 15%;
+  animation-delay: -2s;
+}
+
+.crystalShape3 {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 5%;
+  animation-delay: -4s;
+}
+
+@keyframes crystalFloat {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: translateY(-20px) rotate(180deg) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* Gold Accents */
+.goldAccent1, .goldAccent2 {
+  position: absolute;
+  background: linear-gradient(45deg, transparent, #ffd700, transparent);
+  animation: goldShimmer 4s ease-in-out infinite;
+}
+
+.goldAccent1 {
+  width: 120px;
+  height: 3px;
+  top: 30%;
+  right: 10%;
+  animation-delay: 0s;
+}
+
+.goldAccent2 {
+  width: 3px;
+  height: 120px;
+  bottom: 25%;
+  left: 20%;
+  animation-delay: -2s;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Enhanced Floating Shapes */
+.floatingShapes div {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(130, 39, 138, 0.3), rgba(255, 215, 0, 0.1));
+  filter: blur(8px);
+  animation: floatShape 20s infinite ease-in-out;
+  z-index: 1;
+}
+
+.shape1 { width: 100px; height: 100px; top: 10%; left: 5%; animation-delay: 0s; }
+.shape2 { width: 150px; height: 150px; top: 60%; right: 5%; animation-delay: -3s; }
+.shape3 { width: 80px; height: 80px; bottom: 15%; left: 15%; animation-delay: -6s; }
+.shape4 { width: 120px; height: 120px; top: 25%; right: 20%; animation-delay: -9s; }
+
+@keyframes floatShape {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+  33% { 
+    transform: translateY(-25px) rotate(120deg) scale(1.05);
+    opacity: 0.8;
+  }
+  66% { 
+    transform: translateY(15px) rotate(240deg) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+/* Elegant Particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 215, 0, 0.8);
+  border-radius: 50%;
+  animation: particleFloat var(--duration) infinite ease-in-out;
+  animation-delay: var(--delay);
+  bottom: -10px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Profile Image Container */
+.profileImageContainer {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+/* Circle Profile Image */
+.profileImage {
+  width: 140px !important;
+  height: 140px !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 4px solid #82278A;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.profileImage:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(130, 39, 138, 0.4);
+}
+
+/* Camera Icon Container - Bottom Right Corner */
+.cameraIconContainer {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  z-index: 10;
+}
+
+.uploadBtn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #82278A;
+  border: 1px solid #82278A;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.uploadBtn:hover {
+  background: #82278A;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Profile Cards */
+.profileCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 15px 40px rgba(130, 39, 138, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.profileCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 20px 50px rgba(130, 39, 138, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.addressCard {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(130, 39, 138, 0.2) !important;
+  transition: all 0.3s ease;
+}
+
+.addressCard:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #82278A !important;
+  transform: translateX(5px);
+}
+
+/* Button Styles */
+.authBtn {
+  background: linear-gradient(135deg, #611e66 0%, #82278A 50%, #9348A3 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(97, 30, 102, 0.4);
+}
+
+.authBtn:hover {
+  background: linear-gradient(135deg, #9348A3 0%, #82278A 50%, #611e66 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(130, 39, 138, 0.5);
+  color: #fff;
+}
+
+.profileBtn {
+  background: white !important;
+  color: #82278A !important;
+  border: 2px solid #82278A !important;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.profileBtn:hover {
+  background: linear-gradient(135deg, #82278A 0%, #611e66 100%) !important;
+  color: white !important;
+  border-color: #82278A !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(130, 39, 138, 0.3);
+}
+
+.logoutBtn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.logoutBtn:hover {
+  background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+}
+
+.addAddressBtn {
+  background: linear-gradient(135deg, #611e66 0%, #82278A 100%);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.addAddressBtn:hover {
+  background: linear-gradient(135deg, #82278A 0%, #611e66 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(130, 39, 138, 0.3);
+  color: #fff;
+}
+
+.editBtn {
+  background: white !important;
+  color: #82278A !important;
+  border: 1px solid #82278A !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.editBtn:hover {
+  background: #82278A !important;
+  color: white !important;
+  transform: translateY(-1px);
+}
+
+.deleteBtn {
+  background: white !important;
+  color: #dc3545 !important;
+  border: 1px solid #dc3545 !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+  background: #dc3545 !important;
+  color: white !important;
+  transform: translateY(-1px);
+}
+
+.defaultBtn {
+  background: linear-gradient(135deg, #82278A 0%, #611e66 100%);
+  color: white !important;
+  border: none !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.defaultBtn:hover {
+  background: linear-gradient(135deg, #611e66 0%, #82278A 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(130, 39, 138, 0.3);
+}
+
+/* Boutique Modal Styling */
+.boutiqueModal .modal-content {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 60px rgba(130, 39, 138, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.boutiqueModal .modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffd700, #82278A, #611e66, #ffd700);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  z-index: 3;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.modalHeader {
+  background: linear-gradient(135deg, rgba(130, 39, 138, 0.05), rgba(255, 215, 0, 0.03));
+  border-bottom: 1px solid rgba(130, 39, 138, 0.15);
+  border-radius: 24px 24px 0 0 !important;
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.modalHeader .modal-title {
+  background: linear-gradient(135deg, #82278A, #611e66);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.modalHeader .btn-close {
+  background: rgba(130, 39, 138, 0.1);
+  border-radius: 50%;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.modalHeader .btn-close:hover {
+  background: #82278A;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.modalBody {
+  padding: 2rem 1.8rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 248, 252, 0.92));
+}
+
+/* Form Group Container */
+.modalBody .form-group,
+.modalBody .row {
+  margin-bottom: 1.4rem;
+}
+
+.modalLabel {
+  font-weight: 700;
+  color: #611e66;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.modalLabel::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  background: linear-gradient(180deg, #82278A, #611e66);
+  border-radius: 2px;
+}
+
+.modalLabel::after {
+  content: '*';
+  color: #dc3545;
+  margin-left: auto;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+
+/* Address Input Fields */
+.modalInput {
+  border: 2px solid rgba(176, 33, 189, 0.25);
+  border-radius: 25px;
+  padding: 0.85rem 1.1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  font-size: 0.95rem;
+  color: #2d1b47;
+  font-weight: 500;
+  width: 100%;
+  box-sizing: border-box;
+  letter-spacing: 0.3px;
+}
+
+/* Placeholder Styling */
+.modalInput::placeholder {
+  color: rgba(97, 30, 102, 0.45);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* Hover State */
+.modalInput:hover {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 240, 255, 0.98));
+  box-shadow: 
+    0 8px 24px rgba(130, 39, 138, 0.18),
+    0 3px 8px rgba(130, 39, 138, 0.12),
+    inset 0 1px 3px rgba(255, 255, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+/* Hover Placeholder */
+.modalInput:hover::placeholder {
+  color: rgba(97, 30, 102, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Focus State */
+.modalInput:focus {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 240, 255, 1));
+  box-shadow: 
+    0 0 0 5px rgba(130, 39, 138, 0.15),
+    0 0 0 2px white,
+    0 16px 40px rgba(130, 39, 138, 0.35),
+    inset 0 1px 4px rgba(130, 39, 138, 0.1);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+/* Focus Placeholder */
+.modalInput:focus::placeholder {
+  color: rgba(97, 30, 102, 0.2);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+/* Active/Clicked State */
+.modalInput:active {
+  border-color: #611e66;
+  box-shadow: 
+    0 0 0 3px rgba(130, 39, 138, 0.15),
+    inset 0 2px 6px rgba(130, 39, 138, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Input with Value */
+.modalInput:not(:placeholder-shown) {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.99), rgba(255, 248, 255, 0.97));
+  box-shadow: 0 4px 12px rgba(130, 39, 138, 0.15);
+  color: #2d1b47;
+}
+
+/* Filled Input Hover */
+.modalInput:not(:placeholder-shown):hover {
+  box-shadow: 0 6px 20px rgba(130, 39, 138, 0.25);
+  border-color: #82278A;
+}
+
+/* Filled Input Focus */
+.modalInput:not(:placeholder-shown):focus {
+  box-shadow: 
+    0 0 0 4px rgba(130, 39, 138, 0.12),
+    0 0 0 2px white,
+    0 12px 28px rgba(130, 39, 138, 0.3),
+    inset 0 1px 3px rgba(130, 39, 138, 0.08);
+}
+
+.addressFormGroup {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.addressFormGroup label {
+  display: block;
+  font-weight: 600;
+  color: #611e66;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.addressFormGroup:focus-within label {
+  color: #82278A;
+}
+
+/* Input with Icon/Pseudo Element Support */
+.modalInput[type="text"],
+.modalInput[type="email"],
+.modalInput[type="tel"],
+.modalInput[type="number"] {
+  width: 100%;
+  font-family: inherit;
+}
+
+/* Disabled State */
+.modalInput:disabled {
+  background: rgba(240, 240, 240, 0.9);
+  border-color: rgba(130, 39, 138, 0.1);
+  color: rgba(97, 30, 102, 0.5);
+  cursor: not-allowed;
+}
+
+.modalInput:disabled::placeholder {
+  color: rgba(97, 30, 102, 0.3);
+}
+
+/* Form Input (Address Form) */
+.form-input {
+  border: 2.5px solid rgba(130, 39, 138, 0.2);
+  border-radius: 18px;
+  padding: 0.95rem 1.3rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 252, 0.95));
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  font-size: 0.95rem;
+  color: #2d1b47;
+  font-weight: 500;
+  width: 100%;
+  box-sizing: border-box;
+  letter-spacing: 0.3px;
+  background-clip: padding-box;
+  display: block;
+}
+
+.form-input::placeholder {
+  color: rgba(97, 30, 102, 0.45);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.form-input:hover {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 240, 255, 0.98));
+  box-shadow: 
+    0 8px 24px rgba(130, 39, 138, 0.18),
+    0 3px 8px rgba(130, 39, 138, 0.12),
+    inset 0 1px 3px rgba(255, 255, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+.form-input:hover::placeholder {
+  color: rgba(97, 30, 102, 0.4);
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 240, 255, 1));
+  box-shadow: 
+    0 0 0 5px rgba(130, 39, 138, 0.15),
+    0 0 0 2px white,
+    0 16px 40px rgba(130, 39, 138, 0.35),
+    inset 0 1px 4px rgba(130, 39, 138, 0.1);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+.form-input:focus::placeholder {
+  color: rgba(97, 30, 102, 0.2);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.form-input:active {
+  border-color: #611e66;
+  box-shadow: 
+    0 0 0 3px rgba(130, 39, 138, 0.15),
+    inset 0 2px 6px rgba(130, 39, 138, 0.12);
+  transform: translateY(-2px);
+}
+
+.form-input:not(:placeholder-shown) {
+  border-color: #82278A;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.99), rgba(255, 248, 255, 0.97));
+  box-shadow: 0 4px 12px rgba(130, 39, 138, 0.15);
+  color: #2d1b47;
+}
+
+.form-input:not(:placeholder-shown):hover {
+  box-shadow: 0 6px 20px rgba(130, 39, 138, 0.25);
+  border-color: #82278A;
+}
+
+.form-input:not(:placeholder-shown):focus {
+  box-shadow: 
+    0 0 0 5px rgba(130, 39, 138, 0.15),
+    0 0 0 2px white,
+    0 16px 40px rgba(130, 39, 138, 0.35),
+    inset 0 1px 4px rgba(130, 39, 138, 0.1);
+}
+
+.modalFooter {
+  background: linear-gradient(135deg, rgba(130, 39, 138, 0.03), rgba(255, 215, 0, 0.01));
+  border-top: 1px solid rgba(130, 39, 138, 0.15);
+  border-radius: 0 0 24px 24px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.modalFooter .btn {
+  flex: 1;
+  height: 44px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox .form-check-input:checked {
+  background-color: #82278A;
+  border-color: #82278A;
+}
+
+.checkbox .form-check-label {
+  color: #611e66;
+  font-weight: 500;
+}
+
+/* Modal Buttons */
+.saveBtn, .checkBtn, .closeBtn {
+  background: linear-gradient(135deg, #611e66 0%, #82278A 50%, #9348A3 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(97, 30, 102, 0.4);
+}
+
+.saveBtn:hover, .checkBtn:hover, .closeBtn:hover {
+  background: linear-gradient(135deg, #9348A3 0%, #82278A 50%, #611e66 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(130, 39, 138, 0.5);
+  color: #fff;
+}
+
+.cancelBtn {
+  background: white !important;
+  color: #6c757d !important;
+  border: 2px solid #6c757d !important;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.cancelBtn:hover {
+  background: #6c757d !important;
+  color: white !important;
+  transform: translateY(-2px);
+}
+
+.deleteConfirmBtn, .logoutConfirmBtn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+  flex: 1;
+  height: 44px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteConfirmBtn:hover, .logoutConfirmBtn:hover {
+  background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(220, 53, 69, 0.5);
+  color: #fff;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.spinnerLarge {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(130, 39, 138, 0.1);
+  border-top: 4px solid #82278A;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Icons */
+.warningIcon {
+  font-size: 3rem;
+  color: #dc3545;
+  margin-bottom: 1rem;
+}
+
+.logoutIcon {
+  font-size: 3rem;
+  color: #82278A;
+  margin-bottom: 1rem;
+}
+
+/* Full Image */
+.fullImage {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading Text */
+.loadingText {
+  color: #82278A;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .profileContainer {
+    padding: 15px 10px;
+    background: linear-gradient(135deg, #1a0b2e 0%, #2d1b47 30%, #82278A 60%, #2a063a 100%);
+  }
+
+  .boutiqueModal .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .boutiqueModal .modal-content {
+    border-radius: 20px;
+  }
+
+  .profileImage {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .cameraIconContainer {
+    bottom: 0;
+    right: 0;
+  }
+
+  .uploadBtn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .modalHeader {
+    padding: 1rem;
+  }
+
+  .modalHeader .modal-title {
+    font-size: 1.3rem;
+  }
+
+  .modalBody {
+    padding: 1rem;
+  }
+
+  .modalFooter {
+    padding: 0.75rem;
+  }
+
+  .saveBtn, .cancelBtn, .deleteConfirmBtn, .logoutConfirmBtn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .profileContainer {
+    padding: 10px 8px;
+  }
+
+  .profileImage {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
+
+
+/* Additional CSS to Bootstrap */
+
+.btn.btn-sm {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+}
+
+.profileContainer .btn {
+  background-color: var(--custom-bg, initial) !important;
+  border-color: var(--custom-border, initial) !important;
+  color: var(--custom-color, initial) !important;
+}
+
+

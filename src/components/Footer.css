@@ -1,0 +1,192 @@
+.footer {
+  background: #f8f9fa;
+  border-top: 3px solid #82278A;
+  padding: 40px 0 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-brand .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.footer-brand .logo {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  border: 2px solid #82278A;
+}
+
+.footer-brand .brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #82278A;
+}
+
+.footer-brand p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #555;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #82278A;
+  transform: translateY(-2px);
+}
+
+.footer-policies,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-contact span {
+  color: #666;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+  
+}
+
+.footer-contact span:hover {
+  color: #82278A;
+  padding-left: 5px;
+  
+}
+
+.footer-policies h4,
+.footer-contact h4 {
+  color: #82278A;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-policies a {
+  color: #666;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-policies a:hover {
+  color: #82278A;
+  padding-left: 5px;
+}
+
+.contact-info span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  margin-bottom: 10px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.payment-img {
+  max-width: 250px;
+  height: auto;
+  margin-top: 15px;
+}
+
+.copyright {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.copyright a {
+  color: #82278A;
+  text-decoration: none;
+}
+
+.copyright a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-brand .brand-logo {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-policies {
+    align-items: center;
+  }
+
+  .footer-policies h4 {
+    text-align: center;
+    width: 100%;
+  }
+
+  .footer-policies a {
+    text-align: center;
+    display: block;
+    width: 100%;
+  }
+
+  .footer-contact {
+    align-items: center;
+  }
+
+  .footer-contact h4 {
+    text-align: center;
+    width: 100%;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .contact-info span {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    flex-wrap: wrap;
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  .payment-img {
+    margin: 15px auto 0;
+  }
+
+  .copyright {
+    margin-bottom: 15%;
+  }
+}

@@ -1,0 +1,123 @@
+/* Optimized PromoModal styles for fast image loading */
+
+.promo-modal-dialog {
+  max-width: 90vw;
+  margin: 1rem auto;
+}
+
+.promo-modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Fast image rendering with hardware acceleration */
+.promo-modal-content img {
+  transition: opacity 0.2s ease;
+  background-color: #f8f9fa;
+  will-change: auto;
+  transform: translateZ(0);
+}
+
+.promo-modal-content img:hover {
+  transform: scale(1.02);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .promo-modal-dialog {
+    max-width: 95vw;
+    margin: 0.5rem auto;
+  }
+
+  .promo-modal-content img {
+    width: 50px !important; /* Smaller image size for better fit */
+    height: 50px !important;
+  }
+
+  .promo-modal-content .products-section {
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+
+  .promo-modal-content .d-flex.align-items-center.border.rounded.p-2 {
+    padding: 0.5rem !important;
+    gap: 0.5rem;
+    flex-wrap: wrap; /* Allow wrapping if needed */
+  }
+
+  .promo-modal-content .d-flex.align-items-center.border.rounded.p-2 h6 {
+    font-size: 12px;
+    margin-bottom: 0.25rem;
+    flex: 1; /* Allow title to take available space */
+    min-width: 0; /* Prevent overflow */
+    word-wrap: break-word; /* Break long words */
+  }
+
+  .promo-modal-content .d-flex.align-items-center.border.rounded.p-2 p {
+    font-size: 10px;
+    margin-bottom: 0;
+    flex-shrink: 0; /* Prevent price from shrinking */
+  }
+}
+
+/* Custom scrollbar for the products section */
+.promo-modal-content .products-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.promo-modal-content .products-section::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.promo-modal-content .products-section::-webkit-scrollbar-thumb {
+  background: #82278A;
+  border-radius: 3px;
+}
+
+.promo-modal-content .products-section::-webkit-scrollbar-thumb:hover {
+  background: #6b1f73;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Image loading states */
+.image-loading-spinner {
+  will-change: transform;
+  animation: spin 1s linear infinite;
+}
+
+/* Optimized image container */
+.promo-modal-content .image-container {
+  position: relative;
+  display: inline-block;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Performance optimizations */
+.promo-modal-content img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Loading state improvements */
+.promo-modal-content .loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

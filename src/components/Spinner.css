@@ -1,0 +1,46 @@
+.spinner {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: conic-gradient(#0000 10%,#474bff);
+    -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 0);
+    animation: spinner-zp9dbg 1s infinite linear;
+ }
+
+ @keyframes spinner-zp9dbg {
+    to {
+       transform: rotate(1turn);
+    }
+ }
+
+ @media (max-width: 480px) {
+    .spinner {
+        width: 40px;
+        height: 40px;
+        -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 0);
+    }
+ }
+
+ @media (min-width: 481px) and (max-width: 767px) {
+    .spinner {
+        width: 48px;
+        height: 48px;
+        -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 7px),#000 0);
+    }
+ }
+
+ @media (min-width: 768px) and (max-width: 1023px) {
+    .spinner {
+        width: 52px;
+        height: 52px;
+        -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 8px),#000 0);
+    }
+ }
+
+ @media (min-width: 1024px) {
+    .spinner {
+        width: 56px;
+        height: 56px;
+        -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 0);
+    }
+ }

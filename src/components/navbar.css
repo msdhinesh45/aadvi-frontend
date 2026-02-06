@@ -1,0 +1,292 @@
+.navbar .nav-img {
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.navbar .dropdown .dropdown-item:focus {
+    background-color: #82278A;
+    color: white;
+}
+
+
+/* logout button */
+.navbar .dropdown .dropdown-item.logout-button:focus,
+.navbar .dropdown .dropdown-item.logout-button:active,
+.navbar .dropdown .dropdown-item.logout-button:focus-visible {
+    background-color: #6a1c70 !important;
+    color: #ffffff !important;
+}
+
+/* Dropdown container*/
+.navbar .dropdown .dropdown-menu {
+    position: absolute;
+}
+
+.navbar .dropdown .dropdown-menu.user-dropdown {
+    padding-top: 0.75rem; 
+}
+
+/* Close icon button inside dropdown */
+.navbar .dropdown .dropdown-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #6a1c70;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 4px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* Close icon  */
+@media (max-width: 768px) {
+  .navbar .d-md-none .dropdown-menu.show .dropdown-close {
+    color: #82278A;
+    right: 12px;
+    top: 10px;
+  }
+}
+
+.navbar {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.bottom-search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(130, 40, 122, 0.15);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 1011;
+    width: 95%;
+    margin: 8px auto;
+    padding: 4px;
+}
+
+.bottom-search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.bottom-search-results::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.bottom-search-results::-webkit-scrollbar-thumb {
+    background: #82287A;
+    border-radius: 10px;
+}
+
+.bottom-search-results::-webkit-scrollbar-thumb:hover {
+    background: #6a1f66;
+}
+
+.search-result-item {
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: 48px;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 8px;
+    margin: 4px 0;
+    transition: all 0.2s ease;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.search-result-item:hover {
+    background-color: #f8f4f9;
+    border-color: #82287A;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(130, 40, 122, 0.1);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.no-results-message {
+    padding: 20px;
+    text-align: center;
+    color: #e74c3c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .bottom-search-results {
+        max-height: 240px;
+    }
+    
+    .search-result-item {
+        padding: 10px 14px;
+        font-size: 13px;
+        min-height: 44px;
+    }
+}
+
+.navbar .badge {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border-radius: 50% !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 12px !important;
+}
+
+@media screen and (max-width: 768px) {
+    .navbar .navbar-nav {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar .cart-btn {
+        margin-left: 15px;
+        top: 0;
+    }
+}
+
+
+/* MOBILE PROFILE DROPDOWN */
+@media (max-width: 768px) {
+  .navbar {
+    overflow: visible !important; 
+    z-index: 1050 !important;
+  }
+
+  .navbar .d-md-none.dropdown {
+    position: static !important; 
+    z-index: 2000 !important;
+  }
+
+  .navbar .d-md-none .dropdown-menu.show {
+    position: absolute !important;
+    top: 75px !important;
+    right: 10px !important;
+    left: auto !important;
+    width: 180px !important;
+    height: auto !important; 
+    background-color: #fff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+    display: block !important;
+    z-index: 3000 !important;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: smoothDropdown 0.3s ease-out forwards;
+  }
+  
+  .navbar .d-md-none .dropdown-menu.show .dropdown-item {
+      padding: 8px 16px !important;
+  }
+
+  .navbar .dropdown-menu.show a,
+  .navbar .dropdown-menu.show button {
+    color: #000 !important;
+  }
+}
+
+/* Keyframes for the smooth dropdown animation */
+@keyframes smoothDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar .dropdown-menu.user-dropdown .dropdown-item:focus,
+.navbar .dropdown-menu.user-dropdown .dropdown-item:active,
+.navbar .dropdown-menu.user-dropdown .dropdown-item:focus-visible,
+.navbar .dropdown-menu.user-dropdown .dropdown-item:hover {
+    background-color: #6a1c70 !important;
+    color: #ffffff !important;
+}
+
+.navbar .dropdown-menu.user-dropdown .dropdown-item svg,
+.navbar .dropdown-menu.user-dropdown .dropdown-item i {
+    color: inherit !important;
+}
+
+/* Logout Modal Styling */
+.logout-modal .modal-header {
+    background-color: #82278A;
+    color: white;
+    border-bottom: none;
+}
+
+.logout-modal .modal-header .btn-close {
+    filter: invert(1);
+}
+
+.logout-modal .modal-body {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.logout-modal .modal-footer {
+    background-color: #f8f9fa;
+    border-top: none;
+}
+
+.confirm-actions-navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.confirm-btn-navbar {
+    flex: 1;
+    height: 44px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.logout-modal .modal-footer .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+.logout-modal .modal-footer .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.logout-modal .modal-footer .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}

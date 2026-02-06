@@ -1,0 +1,159 @@
+@media screen and (max-width: 768px) {
+  .image-carousel {
+    height: auto !important;
+    aspect-ratio: 2748 / 1363 !important;
+    margin-bottom: 20px;
+  }
+  
+  .carousel-title {
+    font-size: 2rem !important;
+    text-align: center;
+  }
+  
+  .home-btn {
+    justify-content: center !important;
+    margin: 20px 0 !important;
+  }
+  
+  .carousel-caption {
+    bottom: 10px !important;
+    left: 10px !important;
+    padding: 8px 15px !important;
+    font-size: 0.9rem;
+  }
+  
+  .carousel-caption h5 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .image-carousel {
+    height: auto !important;
+    aspect-ratio: 2748 / 1363 !important;
+  }
+  
+  .carousel-title {
+    font-size: 1.5rem !important;
+  }
+  
+  .carousel-control.prev,
+  .carousel-control.next {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+  }
+  
+  .carousel-control.prev {
+    left: 8px !important;
+  }
+  
+  .carousel-control.next {
+    right: 8px !important;
+  }
+  
+  .img-btn {
+    width: 180px !important;
+    margin-left: 0 !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Tablet Styles */
+@media screen and (min-width: 577px) and (max-width: 992px) {
+  .image-carousel {
+    height: auto !important;
+    aspect-ratio: 2748 / 1363 !important;
+  }
+  
+  .carousel-title {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Carousel Slide Animation */
+.carousel-slide {
+  transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+  z-index: 2;
+}
+
+/* Hover effects for carousel controls */
+.carousel-control:hover {
+  background: rgba(130, 39, 138, 1) !important;
+  transform: translateY(-50%) scale(1.1) !important;
+  transition: all 0.3s ease;
+}
+
+/* Carousel dots hover effect */
+.carousel-dots button:hover {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+
+/* Home button styling */
+.home-btn {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.img-btn {
+  background: #82287a !important;
+  color: #ffffff !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.img-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(130, 39, 138, 0.4) !important;
+  text-decoration: none !important;
+}
+
+/* Loading spinner animation */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Image optimization */
+.carousel-slide img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Mobile layout adjustments */
+@media (max-width: 768px) {
+  .order-md-1.order-2,
+  .order-md-2.order-1 {
+    margin-bottom: 20px;
+  }
+  
+  .carousel-title br {
+    display: none;
+  }
+}
+
+/* Spacing between navbar and top section for mobile and desktop */
+.mask.flex-center {
+  margin-top: 12px;
+}
+
+@media (min-width: 992px) {
+  .mask.flex-center {
+    margin-top: 24px;
+  }
+}
